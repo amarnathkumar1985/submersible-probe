@@ -1,0 +1,41 @@
+openapi: 3.0.1
+info:
+  title: OpenAPI definition
+  version: v0
+servers:
+- url: http://localhost:8080
+  description: Generated server url
+paths:
+  /api/v1/probe/execute/commands:
+    post:
+      tags:
+      - submersible-probe-controller
+      operationId: executeCommands
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CommandRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: string
+components:
+  schemas:
+    CommandRequest:
+      type: object
+      properties:
+        startPositionX:
+          type: integer
+          format: int32
+        startPositionY:
+          type: integer
+          format: int32
+        commands:
+          type: string
+        startDirection:
+          type: string
